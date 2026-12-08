@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Fraud Awareness - Cyber Shield</title>
+
+    <style>
+        body {
+            background: #071629;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: #102b45;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 450px;
+            margin: 30px auto;
+        }
+
+        textarea {
+            width: 90%;
+            height: 120px;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #00d9ff;
+            color: #071629;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #result {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🚨 Online Fraud Awareness</h1>
+
+    <p>Enter a sample suspicious message to check its warning signs.</p>
+
+    <textarea id="message"
+    placeholder="Enter a sample message..."></textarea>
+
+    <br>
+
+    <button onclick="checkFraud()">Check Message</button>
+
+    <p id="result"></p>
+
+    <h3>⚠️ Common Online Frauds</h3>
+
+    <p>✔ UPI Payment Fraud</p>
+    <p>✔ Fake Shopping Websites</p>
+    <p>✔ Lottery and Prize Scams</p>
+    <p>✔ Fake Job Offers</p>
+    <p>✔ OTP and Banking Fraud</p>
+
+    <h3>🛡️ Safety Tips</h3>
+
+    <p>✔ Never share your OTP or PIN.</p>
+    <p>✔ Verify payment requests.</p>
+    <p>✔ Avoid unknown links.</p>
+    <p>✔ Check websites before shopping.</p>
+
+    <h3>📞 Cyber Fraud Helpline</h3>
+
+    <p>India Cyber Fraud Helpline: <b>1930</b></p>
+
+    <button onclick="location.href='Index.html'">
+        Back to Home
+    </button>
+
+</div>
+
+<script>
+
+function checkFraud() {
+
+    let message = document.getElementById("message").value.toLowerCase();
+
+    let warnings = [];
+
+    if (message.trim() === "") {
+        document.getElementById("result").textContent =
+            "Please enter a sample message.";
+        return;
+    }
+
+    if (message.includes("otp") ||
+        message.includes("pin") ||
+        message.includes("password")) {
+        warnings.push("Requests sensitive banking or account details.");
+    }
+
+    if (message.includes("prize") ||
+        message.includes("lottery") ||
+        message.includes("winner")) {
+        warnings.push("Contains a prize or lottery claim.");
+    }
+
+    if (message.includes("job") ||
+        message.includes("registration fee") ||
+        message.includes("joining fee")) {
+        warnings.push("May involve a suspicious job or fee request.");
+    }
+
+    if (message.includes("urgent") ||
+        message.includes("immediately") ||
+        message.includes("account blocked")) {
+        warnings.push("Uses urgent or threatening language.");
+    }
+
+    if (message.includes("send money") ||
+        message.includes("transfer") ||
+        message.includes("payment")) {
+        warnings.push("Mentions a money transfer or payment.");
+    }
+
+    let result = document.getElementById("result");
+
+    if (warnings.length > 0) {
+        result.textContent =
+            "⚠️ Warning signs found:\n\n" +
+            warnings.join("\n\n") +
+            "\n\nBe careful. Verify the sender before taking action.";
+
+        result.style.color = "orange";
+        result.style.whiteSpace = "pre-line";
+    } else {
+        result.textContent =
+            "No common warning signs detected. This does not guarantee that the message is safe.";
+
+        result.style.color = "#00ff99";
+    }
+}
+
+</script>
+
+</body>
+</html>
