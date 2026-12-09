@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Awareness - Cyber Shield</title>
+
+    <style>
+        body {
+            background: #071629;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: #102b45;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 450px;
+            margin: 30px auto;
+        }
+
+        textarea {
+            width: 90%;
+            height: 120px;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #00d9ff;
+            color: #071629;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #result {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🎣 Phishing Awareness</h1>
+
+    <p>Paste a suspicious message to check its warning signs.</p>
+
+    <textarea id="message"
+    placeholder="Paste your sample message here..."></textarea>
+
+    <br>
+
+    <button onclick="checkMessage()">Check Message</button>
+
+    <p id="result"></p>
+
+    <h3>⚠️ Common Warning Signs</h3>
+
+    <p>✔ Unknown links</p>
+    <p>✔ Fake prize messages</p>
+    <p>✔ Urgent payment requests</p>
+    <p>✔ Requests for OTP or password</p>
+    <p>✔ Unknown sender</p>
+
+    <button onclick="location.href='Index.html'">
+        Back to Home
+    </button>
+
+</div>
+
+<script>
+
+function checkMessage() {
+
+    let message = document.getElementById("message").value.toLowerCase();
+
+    let warnings = [];
+
+    if (message.includes("http://") ||
+        message.includes("https://") ||
+        message.includes("www.")) {
+        warnings.push("Contains a link. Check its destination carefully.");
+    }
+
+    if (message.includes("prize") ||
+        message.includes("winner") ||
+        message.includes("lottery")) {
+        warnings.push("Mentions a prize or lottery.");
+    }
+
+    if (message.includes("urgent") ||
+        message.includes("immediately") ||
+        message.includes("account blocked")) {
+        warnings.push("Uses urgent or threatening language.");
+    }
+
+    if (message.includes("otp") ||
+        message.includes("password") ||
+        message.includes("pin")) {
+        warnings.push("Requests sensitive information.");
+    }
+
+    if (message.includes("send money") ||
+        message.includes("payment") ||
+        message.includes("transfer")) {
+        warnings.push("Mentions a money transfer or payment.");
+    }
+
+    let result = document.getElementById("result");
+
+    if (message.trim() === "") {
+        result.innerHTML = "Please enter a sample message.";
+        result.style.color = "orange";
+    }
+
+    else if (warnings.length > 0) {
+        result.innerHTML =
+            "⚠️ Warning signs found:<br><br>" +
+            warnings.join("<br><br>") +
+            "<br><br>Do not click unknown links or share OTPs and passwords.";
+
+        result.style.color = "orange";
+    }
+
+    else {
+        result.innerHTML =
+            "No common warning signs detected.<br>" +
+            "But this does NOT guarantee that the message is safe.";
+
+        result.style.color = "#00ff99";
+    }
+}
+
+</script>
+
+</body>
+</html>

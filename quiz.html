@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Safety Quiz - Cyber Shield</title>
+
+    <style>
+        body {
+            background: #071629;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: #102b45;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #00d9ff;
+            color: #071629;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00ff99;
+        }
+
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🛡️ Cyber Safety Quiz</h1>
+
+    <p id="progress"></p>
+
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <p id="feedback"></p>
+
+    <p id="result"></p>
+
+    <button id="next" onclick="nextQuestion()" style="display:none;">
+        Next Question
+    </button>
+
+    <button onclick="restartQuiz()" id="restart" style="display:none;">
+        Play Again
+    </button>
+
+    <button onclick="location.href='Index.html'">
+        Back to Home
+    </button>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+    q: "1. What is a strong password?",
+    options: ["123456", "Your name", "A long unique password", "Your birth date"],
+    answer: 2
+},
+
+{
+    q: "2. What is phishing?",
+    options: ["A computer game", "A fake message to steal information", "A software update", "Online shopping"],
+    answer: 1
+},
+
+{
+    q: "3. Should you share your OTP?",
+    options: ["Yes", "With friends", "With strangers", "Never"],
+    answer: 3
+},
+
+{
+    q: "4. What should you do with an unknown link?",
+    options: ["Click it", "Share it", "Avoid opening it", "Download everything"],
+    answer: 2
+},
+
+{
+    q: "5. What does antivirus software help with?",
+    options: ["Protecting against malware", "Increasing screen size", "Charging a phone", "Playing music"],
+    answer: 0
+},
+
+{
+    q: "6. What is two-factor authentication?",
+    options: ["Two passwords shared with friends", "An extra security verification step", "A social media account", "A type of virus"],
+    answer: 1
+},
+
+{
+    q: "7. What should you do on public Wi-Fi?",
+    options: ["Share banking details", "Avoid sensitive transactions", "Share your password", "Open every link"],
+    answer: 1
+},
+
+{
+    q: "8. What is online fraud?",
+    options: ["A safe payment", "A computer lesson", "Cheating someone using the internet", "A video call"],
+    answer: 2
+},
+
+{
+    q: "9. What is the Indian cyber fraud helpline number?",
+    options: ["100", "101", "1930", "108"],
+    answer: 2
+},
+
+{
+    q: "10. How can you protect your personal information?",
+    options: ["Share it publicly", "Use privacy settings", "Send it to strangers", "Post your passwords"],
+    answer: 1
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+
+    document.getElementById("feedback").innerHTML = "";
+    document.getElementById("next").style.display = "none";
+
+    document.getElementById("progress").innerHTML =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("question").innerHTML =
+        questions[current].q;
+
+    let optionsHTML = "";
+
+    questions[current].options.forEach((option, index) => {
+        optionsHTML +=
+            `<button onclick="checkAnswer(${index})">${option}</button>`;
+    });
+
+    document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function checkAnswer(selected) {
+
+    let correct = questions[current].answer;
+
+    let buttons = document.querySelectorAll("#options button");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (selected === correct) {
+        score++;
+        document.getElementById("feedback").innerHTML =
+            "✅ Correct Answer!";
+        document.getElementById("feedback").style.color = "#00ff99";
+    } else {
+        document.getElementById("feedback").innerHTML =
+            "❌ Incorrect! Correct answer: " +
+            questions[current].options[correct];
+        document.getElementById("feedback").style.color = "orange";
+    }
+
+    document.getElementById("next").style.display = "block";
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+
+    document.getElementById("progress").innerHTML = "Quiz Completed!";
+    document.getElementById("question").innerHTML = "";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("feedback").innerHTML = "";
+
+    document.getElementById("next").style.display = "none";
+
+    document.getElementById("result").innerHTML =
+        "🎉 Your Score: " + score + " / " + questions.length;
+
+    document.getElementById("restart").style.display = "block";
+}
+
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("restart").style.display = "none";
+
+    showQuestion();
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
