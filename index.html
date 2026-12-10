@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>Cyber Shield - Home</title>
+  <link rel="manifest" href="manifest.json">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -266,6 +267,11 @@
     <p>© 2026 Cyber Shield Project</p>
 
 </footer>
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+  </script>
 
 </body>
 </html>
