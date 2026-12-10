@@ -1,7 +1,7 @@
 {
   "name": "Cyber Shield",
   "short_name": "CyberShield",
-  "start_url": "./Index.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b1020",
   "theme_color": "#00c8ff"

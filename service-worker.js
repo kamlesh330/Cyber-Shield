@@ -2,11 +2,11 @@ const CACHE_NAME = "cyber-shield-v1";
 
 const FILES = [
   "./",
-  "./Index.html",
-  "./Password.html",
-  "./Phishing.html",
-  "./Fraud.html",
-  "./Quiz.html",
+  "./index.html",
+  "./password.html",
+  "./phishing.html",
+  "./fraud.html",
+  "./quiz.html",
   "./manifest.json"
 ];
 
