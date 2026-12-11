@@ -7,7 +7,8 @@ const FILES = [
   "./phishing.html",
   "./fraud.html",
   "./quiz.html",
-  "./manifest.json"
+  "./manifest.json",
+"./icon-192.png"
 ];
 
 self.addEventListener("install", event => {
