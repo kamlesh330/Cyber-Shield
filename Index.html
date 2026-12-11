@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00c8ff">
+    <title>Cyber Shield - Home</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #061426;
+            color: white;
+        }
+
+        header {
+            background: #0c223b;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00d9ff;
+        }
+
+        header h1 {
+            color: #00d9ff;
+            font-size: 32px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #c5d7e8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px;
+            animation: fadeIn 1.5s;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            color: #00d9ff;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #d2e2f1;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #00d9ff;
+            margin: 30px 0;
+            font-size: 25px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: #102b45;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #087c9c;
+            transition: 0.3s;
+            animation: fadeIn 1.5s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 18px #00d9ff;
+        }
+
+        .card h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #d2e2f1;
+            line-height: 1.6;
+        }
+
+        button {
+            background: #00d9ff;
+            color: #061426;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00ff99;
+        }
+
+        .info {
+            background: #102b45;
+            margin: 25px 20px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .info h2 {
+            color: #00d9ff;
+            margin-bottom: 12px;
+        }
+
+        .info p {
+            color: #d2e2f1;
+        }
+
+        footer {
+            background: #0c223b;
+            text-align: center;
+            padding: 25px;
+            margin-top: 35px;
+            border-top: 2px solid #00d9ff;
+            color: #00d9ff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ CYBER SHIELD</h1>
+    <p>Your Digital Safety, Our Priority</p>
+</header>
+
+<section class="hero">
+
+    <h2>Welcome to Cyber Shield</h2>
+
+    <p>
+        Protect yourself from online threats.
+        Learn about cyber security and stay safe
+        in the digital world.
+    </p>
+
+</section>
+
+<h2 class="section-title">Our Security Features</h2>
+
+<div class="container">
+
+    <div class="card">
+        <h3>🔐 Password Security</h3>
+        <p>Check password strength and learn how to create secure passwords.</p>
+      button onclick="location.href='Password.html'">
+        <
+            Explore
+        </>
+    </div>
+
+    <div class="card">
+        <h3>🎣 Phishing Awareness</h3>
+        <p>Learn to identify suspicious messages and phishing warning signs.</p>
+        <button onclick="location.href='Phishing.html'">
+            Explore
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>🚨 Online Fraud</h3>
+        <p>Understand common online scams and ways to stay protected.</p>
+        <button onclick="location.href='Fraud.html'">
+            Explore
+        </button>
+    </div>
+
+    <div class="card">
+        <h3>🧠 Cyber Safety Quiz</h3>
+        <p>Test your cyber security knowledge with our interactive quiz.</p>
+        <button onclick="location.href='Quiz.html'">
+            Start Quiz
+        </button>
+    </div>
+
+</div>
+
+<div class="info">
+
+    <h2>About Cyber Shield</h2>
+
+    <p>
+        Cyber Shield is an educational cyber security project.
+        Its purpose is to spread awareness about online safety,
+        password protection, phishing and internet fraud.
+    </p>
+
+</div>
+
+<div class="info">
+
+    <h2>🛡️ Cyber Safety Tips</h2>
+
+    <p>✔ Use strong and unique passwords.</p>
+    <p>✔ Never share your OTP or PIN.</p>
+    <p>✔ Avoid clicking unknown links.</p>
+    <p>✔ Keep your applications updated.</p>
+    <p>✔ Enable two-factor authentication.</p>
+
+</div>
+
+<div class="info">
+
+    <h2>👥 About Us</h2>
+
+    <p>
+        Our mission is to educate people about cyber threats
+        and encourage safe internet practices.
+    </p>
+
+    <p>
+        Our vision is to create a safer digital environment
+        through cyber awareness.
+    </p>
+
+</div>
+
+<div class="info">
+
+    <h2>📞 Cyber Help & Support</h2>
+
+    <p>
+        If you face online financial fraud in India,
+        call the cyber fraud helpline:
+    </p>
+
+    <h2>1930</h2>
+
+    <p>Stay alert and report financial cyber fraud promptly.</p>
+
+</div>
+
+<footer>
+
+    <h3>🛡️ CYBER SHIELD</h3>
+
+    <p>Stay Alert! Stay Safe!</p>
+
+    <p>© 2026 Cyber Shield Project</p>
+
+</footer>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+  </script>
+
+</body>
+</html>
